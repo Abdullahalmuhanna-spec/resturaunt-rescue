@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Globe, QrCode, Monitor, ChevronRight, Sun, Moon, Utensils } from 'lucide-react';
+import { resolveAssetUrl } from '../lib/assets';
 
 interface HeroProps {
   onExploreWork: () => void;
@@ -139,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onGetPreview }) => {
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#0B261C] border border-[#123C2D]/10 group">
                 {!imgFailed[activeMode] ? (
                   <img
-                    src={current.image}
+                    src={resolveAssetUrl(current.image)}
                     alt={current.alt}
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed((prev) => ({ ...prev, [activeMode]: true }))}

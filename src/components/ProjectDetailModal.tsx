@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Check, ArrowRight, ExternalLink, Utensils } from 'lucide-react';
 import { PortfolioProject } from '../types';
+import { resolveAssetUrl } from '../lib/assets';
 
 interface ProjectDetailModalProps {
   project: PortfolioProject | null;
@@ -108,7 +109,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 </div>
               ) : (
                 <img
-                  src={project.coverImage}
+                  src={resolveAssetUrl(project.coverImage)}
                   alt={project.name}
                   onError={() => setFailedImages((prev) => ({ ...prev, cover: true }))}
                   className="w-full h-full object-cover"
@@ -127,7 +128,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                     </div>
                   ) : (
                     <img
-                      src={img}
+                      src={resolveAssetUrl(img)}
                       alt={`${project.name} view ${i + 1}`}
                       onError={() => setFailedImages((prev) => ({ ...prev, [`sec-${i}`]: true }))}
                       className="w-full h-full object-cover"

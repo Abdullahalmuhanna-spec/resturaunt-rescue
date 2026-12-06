@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Smartphone, Tablet, Monitor, Check, ShoppingBag, Coffee, UtensilsCrossed, Utensils } from 'lucide-react';
 import { RevealOnScroll } from './RevealOnScroll';
+import { resolveAssetUrl } from '../lib/assets';
 
 interface DemoDish {
   id: string;
@@ -169,7 +170,7 @@ export const InteractiveRestaurantDemo: React.FC = () => {
 
     return (
       <img
-        src={dish.image}
+        src={resolveAssetUrl(dish.image)}
         alt={dish.name}
         onError={() => setFailedImages((prev) => ({ ...prev, [dish.id]: true }))}
         className={className}

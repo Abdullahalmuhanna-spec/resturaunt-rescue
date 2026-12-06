@@ -1,5 +1,6 @@
 // Official Zero Carb Kuwait menu dataset sourced directly from official Talabat Kuwait storefront (#604114)
 // Strictly no stock photos, no invented dishes, no fabricated prices, and no reused duplicate photos.
+import { resolveAssetUrl } from '../lib/assets';
 
 export type ZeroCarbCategoryId =
   | 'all'
@@ -88,7 +89,7 @@ export interface CartItem {
   itemTotalKD: number | null;
 }
 
-export const ZERO_CARB_LOGO_URL = '/src/assets/images/zerocarb_official_logo.jpg';
+export const ZERO_CARB_LOGO_URL = resolveAssetUrl('/src/assets/images/zerocarb_official_logo.jpg');
 
 export const ZERO_CARB_CATEGORIES: { id: ZeroCarbCategoryId; labelEn: string; labelAr: string }[] = [
   {

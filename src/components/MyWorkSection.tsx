@@ -3,6 +3,7 @@ import { ArrowRight, Check, Utensils } from 'lucide-react';
 import { PortfolioProject } from '../types';
 import { PORTFOLIO_PROJECTS } from '../data/agencyData';
 import { RevealOnScroll } from './RevealOnScroll';
+import { resolveAssetUrl } from '../lib/assets';
 
 interface MyWorkSectionProps {
   onSelectProject: (project: PortfolioProject) => void;
@@ -90,7 +91,7 @@ export const MyWorkSection: React.FC<MyWorkSectionProps> = ({
                     </div>
                   ) : (
                     <img
-                      src={currentSlide.src}
+                      src={resolveAssetUrl(currentSlide.src)}
                       alt={currentSlide.label}
                       onError={() => markFailed(`hero-${activeSlideIndex}`)}
                       className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
@@ -100,7 +101,7 @@ export const MyWorkSection: React.FC<MyWorkSectionProps> = ({
 
                   <div className="absolute top-4 left-4 flex items-center gap-2.5">
                     <img
-                      src="/src/assets/images/zerocarb_official_logo.jpg"
+                      src={resolveAssetUrl('/src/assets/images/zerocarb_official_logo.jpg')}
                       alt="Zero Carb Kuwait logo"
                       className="w-9 h-9 rounded-lg object-cover border border-white/25 bg-black shadow-sm"
                     />
@@ -148,7 +149,7 @@ export const MyWorkSection: React.FC<MyWorkSectionProps> = ({
                           </div>
                         ) : (
                           <img
-                            src={slide.src}
+                            src={resolveAssetUrl(slide.src)}
                             alt={slide.label}
                             onError={() => markFailed(`thumb-${i}`)}
                             className="w-full h-full object-cover object-center"
@@ -170,7 +171,7 @@ export const MyWorkSection: React.FC<MyWorkSectionProps> = ({
 
                   <div className="flex items-center gap-3">
                     <img
-                      src="/src/assets/images/zerocarb_official_logo.jpg"
+                      src={resolveAssetUrl('/src/assets/images/zerocarb_official_logo.jpg')}
                       alt="Zero Carb Kuwait logo"
                       className="w-12 h-12 rounded-xl object-cover border border-[#123C2D]/15 bg-black shrink-0"
                     />
@@ -257,7 +258,7 @@ export const MyWorkSection: React.FC<MyWorkSectionProps> = ({
                       </div>
                     ) : (
                       <img
-                        src={proj.coverImage}
+                        src={resolveAssetUrl(proj.coverImage)}
                         alt={proj.name}
                         onError={() => markFailed(proj.id)}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"

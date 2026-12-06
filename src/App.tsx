@@ -20,17 +20,28 @@ export default function App() {
   const [showAdminDashboard, setShowAdminDashboard] = useState(false);
   const [currentView, setCurrentView] = useState<'main' | 'zerocarb'>('main');
 
-  // URL route handling for /admin and /our-work/zerocarb
+  // URL route handling for /admin and /our-work/zerocarb (works at root '/' and GitHub Pages subpaths)
   useEffect(() => {
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    const normalizedBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1).toLowerCase() : baseUrl.toLowerCase();
+
+    const getRelativePath = () => {
+      let pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      if (normalizedBase && pathname.startsWith(normalizedBase)) {
+        pathname = pathname.slice(normalizedBase.length);
+      }
+      return pathname.replace(/\/+$/, '') || '/';
+    };
+
     const checkUrlRoute = () => {
-      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      const relPath = getRelativePath();
       const hash = window.location.hash.toLowerCase();
       const params = new URLSearchParams(window.location.search);
 
       // Check ZeroCarb menu concept route
       if (
-        pathname === '/our-work/zerocarb' ||
-        pathname.startsWith('/our-work/zerocarb/') ||
+        relPath === '/our-work/zerocarb' ||
+        relPath.startsWith('/our-work/zerocarb/') ||
         hash === '#our-work/zerocarb' ||
         hash === '#zerocarb'
       ) {
@@ -40,7 +51,7 @@ export default function App() {
       }
 
       // Check admin dashboard route
-      if (pathname === '/admin' || pathname.startsWith('/admin/') || hash === '#admin' || params.has('admin')) {
+      if (relPath === '/admin' || relPath.startsWith('/admin/') || hash === '#admin' || params.has('admin')) {
         setShowAdminDashboard(true);
       }
     };
@@ -66,12 +77,21 @@ export default function App() {
     };
   }, []);
 
+  const getBasePath = () => {
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    return baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  };
+
   const handleCloseAdminDashboard = () => {
     setShowAdminDashboard(false);
     // Clean up URL if opened via /admin, hash, or query param
+    const base = getBasePath();
+    const baseTrimmed = base.slice(0, -1).toLowerCase();
     const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-    if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-      history.replaceState(null, '', '/');
+    const relPath = baseTrimmed && pathname.startsWith(baseTrimmed) ? pathname.slice(baseTrimmed.length) : pathname;
+
+    if (relPath === '/admin' || relPath.startsWith('/admin/')) {
+      history.replaceState(null, '', base);
     }
     if (window.location.hash === '#admin') {
       history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -107,7 +127,7 @@ export default function App() {
     }
     setCurrentView('zerocarb');
     try {
-      history.pushState(null, '', '/our-work/zerocarb');
+      history.pushState(null, '', `${getBasePath()}our-work/zerocarb`);
     } catch {
       window.location.hash = '#our-work/zerocarb';
     }
@@ -116,7 +136,7 @@ export default function App() {
   const handleBackFromZeroCarb = () => {
     setCurrentView('main');
     try {
-      history.pushState(null, '', '/');
+      history.pushState(null, '', getBasePath());
     } catch {
       window.location.hash = '';
     }

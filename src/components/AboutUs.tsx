@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, FileWarning, Smartphone, Check, X, Utensils } from 'lucide-react';
 import { RevealOnScroll } from './RevealOnScroll';
+import { resolveAssetUrl } from '../lib/assets';
 
 interface AboutUsProps {
   onRequestPreview: () => void;
@@ -163,7 +164,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({ onRequestPreview, onExploreSer
               <div className="relative rounded-xl overflow-hidden border border-[#123C2D]/10 aspect-[16/9] bg-[#0B261C]">
                 {!imgFailed ? (
                   <img
-                    src="/src/assets/images/agency_boutique_branding_1793177803294.jpg"
+                    src={resolveAssetUrl('/src/assets/images/agency_boutique_branding_1793177803294.jpg')}
                     alt="Restaurant menu and print hospitality design"
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
