@@ -1,0 +1,6 @@
+{
+  "name": "Website Rescue",
+  "description": "Premium restaurant and café design agency specializing in digital menus, QR codes, memorable branding, and digital menu boards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
